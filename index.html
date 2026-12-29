@@ -80,7 +80,7 @@ table.fino td{line-height:1!important}
 .ex .cx{white-space:nowrap;color:var(--mute)} .ex .cx input{width:4.6em;margin:0 6px 0 4px}
 .bcd .av{color:var(--red)} .bcd b{color:var(--navy)} .ps.pv{justify-content:center} .ps.pv div{grid-template-columns:auto 1fr;min-height:2.6em} .ps small{display:block;font-size:max(.72em,14px);color:var(--mute);font-weight:400} .ps .av{color:var(--red);font-weight:700} .ps strong{white-space:nowrap}
 .peca{cursor:pointer} .peca:focus:not(:focus-visible){outline:none} .pino:focus rect+rect,.pino:focus circle+rect{stroke:var(--amber)} .furo:hover rect+rect{fill:#B87900} .on{height:100%;display:flex;flex-direction:column} #onda{flex:1;min-height:0} .on label{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;font-size:clamp(17px,1.3vw,22px);padding:2px 8px} .on input{width:100%;height:28px;accent-color:var(--amber)} .on output{display:inline-block;min-width:4.2em;font-weight:700}
-nav.cheio button{line-height:1.08} nav.cheio h2 button{font-size:15px} nav.cheio button[data-c]{font-size:16px!important} nav.cheio button[data-c]{padding-top:2px!important;padding-bottom:2px!important} nav.cheio h2{margin-top:0;margin-bottom:0} nav.cheio h2 button{padding-top:1px!important;padding-bottom:1px!important} .gr{cursor:pointer} .gr:hover path,.gr:focus path{stroke:var(--amber)} .gr:focus{outline:none}
+nav.cheio{padding-top:4px;padding-bottom:4px} nav.cheio button{line-height:1.08} nav.cheio h2 button{font-size:15px} nav.cheio button[data-c]{font-size:16px!important} nav.cheio button[data-c]{padding-top:2px!important;padding-bottom:2px!important} nav.cheio h2{margin-top:0;margin-bottom:0} nav.cheio h2 button{padding-top:1px!important;padding-bottom:1px!important} .gr{cursor:pointer} .gr:hover path,.gr:focus path{stroke:var(--amber)} .gr:focus{outline:none}
 table.asc td,table.asc th{padding:0 9px;font-size:clamp(15px,2.4vh,21px);border:0} table.asc th{font-size:clamp(13px,1.9vh,16px);color:var(--mute)} table.asc td{cursor:pointer;border-radius:4px} table.asc td:hover{background:#e4e8ee} table.asc tbody tr:hover{background:none} table.asc td.u{background:var(--amber)}
 sub{font-size:.68em;line-height:0;font-style:normal;vertical-align:baseline;position:relative;top:.25em}
 table.cta td,table.cta th{padding:0 9px;height:clamp(34px,6.4vh,58px);font-size:clamp(22px,3.6vh,34px);border:0} table.cta tr{cursor:default;background:none!important} table.cta .mn td,table.cta .mn th{font-size:clamp(16px,2.5vh,22px);color:var(--mute)} table.cta .tot>*{border-top:2.5px solid var(--navy)} table.cta td:last-child{text-align:left}
@@ -127,6 +127,7 @@ button,.sw{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
  #toques{grid-column:2;align-content:center;gap:6px} #toques button,#toques.n4 button,#toques.n5 button,#toques.n6 button,#toques.n10 button{flex:1 1 54px;min-height:46px;font-size:19px} #toques.n6 button{font-size:16px} #toques.n10 button{flex:1 1 40%;min-height:36px} #toques p{font-size:16px}
 }
 @media (max-width:820px) and (min-height:481px){#inst .curso,#inst .curso+img{height:2.55em;width:2.6em;aspect-ratio:auto;object-fit:cover} #inst .curso+img{object-fit:contain;align-self:flex-end} #inst .curso{align-self:flex-start;margin-right:calc(-2.6em - 8px)}}
+.tk:hover path,.tk:focus path{stroke:var(--navy)} .tk:hover rect:first-child,.tk:focus rect:first-child{stroke-width:5} .tk:active .ab{opacity:0} .tk:active .fe{opacity:1}
 </style>
 </head>
 <body>
@@ -153,7 +154,7 @@ button,.sw{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <script>
 "use strict";
 /* a cada mudança no simulador, atualizar a versão e a data (dia da edição, não o de hoje); 1.0.0 = versão final */
-const AUTOR="Flavio Gomes",VERSAO="0.33.1",DATA="29/12/2026";
+const AUTOR="Flavio Gomes",VERSAO="0.35.2",DATA="29/12/2026";
 document.querySelectorAll(".ver").forEach(e=>e.innerHTML=["Autor: "+AUTOR,"Versão "+VERSAO,"Última atualização: "+DATA].map(t=>`<b>${t}</b>`).join(" · "));
 /* ===== Circuitos =====
    ent: entradas [id, y, descrição]   por: portas [id, tipo, x, yCentro, nº entradas, expressão]
@@ -169,7 +170,7 @@ document.querySelectorAll(".ver").forEach(e=>e.innerHTML=["Autor: "+AUTOR,"Vers�
    ex: exemplos em botões [texto, valor]   campo: caixa para digitar o número (base)   grp: bits por algarismo (desenhado por grupos)   dec: conversão passo a passo (contas)
    Nas perguntas, «...» é formatado como expressão. ⊕ = EX-OR (sempre entre parênteses quando há outras operações).
    Notação das expressões: A' = A barrado; {A+B}' = barra sobre tudo. */
-const AULA={O:"01 · Introdução",Z:"02A · Bits, bytes e bases",Y:"02B · Conversões entre bases",X:"02C · Contas e negativos",A:"03A · Portas lógicas",B:"03B · Álgebra booleana",C:"03C · Formas padrão",D:"03D · Mapa de Karnaugh",E:"04A · Do papel ao circuito",F:"04B · NAND e NOR universais",G:"04C · Somar e comparar",H:"04D · Decodificadores e MUX",W:"05A · Grandezas e Lei de Ohm",V:"05B · Sistemas e sinais",U:"05C · Componentes",T:"06A · Placa Arduino",P:"06B · Setup e loop",N:"06C · Variáveis",S:"06D · Decisões e repetições",M:"06E · Funções do Arduino",R:"07A · LEDs e teclas",Q:"07B · Analógica e PWM"};
+const AULA={O:"01 · Introdução",Z:"02A · Bits, bytes e bases",Y:"02B · Conversões entre bases",X:"02C · Contas e negativos",A:"03A · Portas lógicas",B:"03B · Álgebra booleana",C:"03C · Formas padrão",D:"03D · Mapa de Karnaugh",E:"04A · Do papel ao circuito",F:"04B · NAND e NOR universais",G:"04C · Somar e comparar",H:"04D · Decodificadores e MUX",W:"05A · Grandezas e Lei de Ohm",V:"05B · Sistemas e sinais",U:"05C · Componentes",T:"06A · Placa Arduino",P:"06B · Setup e loop",N:"06C · Variáveis",S:"06D · Decisões e repetições",M:"06E · Funções do Arduino",R:"07A · LEDs e teclas",Q:"07B · Analógica e PWM",L:"07C · Serial e LCD"};
 const LIG=["apagado","aceso"];
 /* a resposta desta atividade acompanha as entradas atuais (v = níveis simulados) */
 function respPortas(v){
@@ -472,12 +473,16 @@ function desRep(e){const o=repique(e.x),pe=retrato(),p=Math.min(passo(e),o.L.len
   o.L.slice(0,p).forEach((q,j)=>{if(q.toque&&o.w>0){const f=Math.min(T,q.t+o.w),y=155;g+=`<rect x="${X(q.t)}" y="${y}" width="${Math.max(2,X(f)-X(q.t))}" height="24" rx="5" fill="#D6E4F5"/>`+(o.w>11?T2(`delay(${o.w}): não lê`,(X(q.t)+X(f))/2,y+18,17,ME):"")}
     g+=`<circle cx="${X(q.t)}" cy="${q.at?A:B}" r="${j===p-1?11:8}" fill="${q.toque?"#C0392B":"#fff"}" stroke="${q.toque?"#C0392B":"#1B2A41"}" stroke-width="3"/>`+(q.toque?T2(q.n,X(q.t),B+6,15,`${ME} ${NE} style="fill:#fff"`):"")});
   const c=z?z.n:0,es=c%5,Z=pe?.42:.45,bx=pe?212:462,by=pe?300:222,h0=by-32,us={2:"#F2A900"},yt=pe?212:232;
-  g+=T2("toques contados",14,yt,19,CZ)+T2(p?c:"?",pe?168:14,pe?yt+10:yt+50,pe?42:50,NE+" "+(fim&&c>1?VERM:LAR))+T2(fim?c>1?"1 aperto virou "+c:"certo: 1 toque":"",pe?526:14,pe?yt+4:yt+82,20,`${pe?FI:""} ${NE} ${c>1?VERM:VD}`);
+  g+=T2("toques contados",14,yt,19,CZ)+T2(p?c:"?",pe?168:14,pe?yt+10:yt+50,pe?42:50,NE+" "+(fim&&c>1?VERM:LAR))+(!fim?"":(pe||c<2?[c>1?"1 aperto contou como "+c:"certo: 1 toque"]:["1 aperto","contou como "+c]).map((t,k)=>T2(t,pe?526:14,(pe?yt+4:yt+82)+k*24,20,`${pe?FI:""} ${NE} ${c>1?VERM:VD}`)).join(""));
   /* o fio do pino 10 passa por cima e chega ao LED1: assim nenhum fio cruza */
   for(let j=0;j<4;j++){const x=(pe?24:232)+j*(pe?52:62),on=p&&es===j+1,yl=by+62;us[10+j]=CORF[j];g+=fio(bx,by,Z,""+(10+j),h0+j*8,x,yl-18,CORF[j])+(on?`<circle cx="${x}" cy="${yl}" r="28" fill="#E5383B" opacity=".25"/>`:"")+`<circle cx="${x}" cy="${yl}" r="20" fill="${on?"#E5383B":"#fff"}" stroke="#1B2A41" stroke-width="3"/>`+T2("LED"+(j+1),x,yl+42,17,ME+" "+NE)+T2((pe?"":"pino ")+(10+j),x,yl+62,16,ME+" "+CZ)}
-  const tx=pe?486:790,tw=pe?64:84,ap=p>0&&z.at===0;
-  g+=fio(bx,by,Z,"2",h0+12,tx,by+36,"#F2A900")+`<rect x="${tx-tw/2}" y="${by+36}" width="${tw}" height="54" rx="8" fill="#DCE2E9" stroke="#1B2A41" stroke-width="3"/><circle cx="${tx}" cy="${by+63}" r="${ap?15:18}" fill="${ap?"#F2A900":"#25282C"}" stroke="#1B2A41" stroke-width="2"/>`+T2("tecla",tx,by+110,17,ME+" "+NE)+T2(pe?"2":"pino 2",tx,by+130,16,ME+" "+CZ)+SEMG(pe?102:325,by+150,ME)+unoMini(bx,by,Z,us);
-  return `<svg viewBox="${pe?"0 8 540 448":"10 8 866 370"}" fill="none" role="img" aria-label="Repique da tecla e contagem de toques">${g}</svg>`}
+  const tx=pe?470:775,ap=p>0&&z.at===0,yg=by+Z*308+20;us.GND2="#1B2A41";
+  g+=fio(bx,by,Z,"2",h0+12,tx,by+32,"#F2A900")+fioGND(bx,by,Z,267,yg,tx,by+96)+`<rect x="${tx-21}" y="${by+26}" width="66" height="76" rx="9" fill="${ap?"#FCE9B8":"#DCE2E9"}" stroke="#1B2A41" stroke-width="3"/>`+contato(tx,by+64,ap)+T2(pe?"tecla, 2":"tecla, pino 2",tx+8,by+121,16,NE)+T2("GND",tx+8,by+140,16,CZ)+T2("GND e resistores dos LEDs omitidos",pe?104:325,by+150,pe?12.5:15,ME+" "+CZ)+unoMini(bx,by,Z,us);
+  return `<svg viewBox="${pe?"0 8 540 454":"10 8 866 378"}" fill="none" role="img" aria-label="Repique da tecla e contagem de toques">${g}</svg>`}
+/* contatos de uma tecla: em cima o pino, embaixo o GND; a barra só encosta nos dois com a tecla apertada */
+const contato=(x,y,ap)=>{const c=ap?x:x+15;return `<path d="M${x} ${y-24}V${y-20}M${x} ${y+20}V${y+24}" stroke="#1B2A41" stroke-width="4"/><path d="M${c} ${y-21}V${y+21}" stroke="#1B2A41" stroke-width="6" stroke-linecap="round"/><path d="M${c} ${y}h12" stroke="#1B2A41" stroke-width="3"/><rect x="${c+11}" y="${y-14}" width="10" height="28" rx="3" fill="${ap?"#fff":"#F7E3B0"}" stroke="#1B2A41" stroke-width="2"/><circle cx="${x}" cy="${y-18}" r="5" fill="#fff" stroke="#1B2A41" stroke-width="3"/><circle cx="${x}" cy="${y+18}" r="5" fill="#fff" stroke="#1B2A41" stroke-width="3"/>`};
+const fioGND=(bx,by,Z,q,h,x,y)=>`<path d="M${bx+Z*q} ${by+Z*308}V${h}H${x}V${y}" stroke="#1B2A41" stroke-width="3.5" stroke-linejoin="round"/>`,SEML=(x,y,z,k=ME)=>T2("GND e resistor do LED omitidos",x,y,z,k+" "+CZ);
+let briX;
 /* bargraph: a leitura de 0 a 1023 */
 const mapa8=v=>Math.floor(v*8/1023);
 const passosBar=x=>{const v=+x,n=mapa8(v),c=v*8/1023;return [["tensão no A0",`${v} × 5 ÷ 1023 ${igual(v*5/1023)} <strong>${nf(v*5/1023,3)} V</strong>`],["conta do map",`${v} × 8 ÷ 1023 ${igual(c,4)} <strong>${nf(c,4)}</strong>`],["map descarta a parte decimal",`<strong>n = ${n}</strong>`],["for: acende se i &lt; n",n===0?"nenhum LED":n===8?"<strong>todos</strong>, i de 0 a 7":`i de 0 a ${n-1}: <strong>${n} LED${n>1?"s":""}</strong>`]]};
@@ -499,14 +504,15 @@ function desBri(e){const o=bri(e.x),pe=retrato(),p=passo(e),D=o.D,A=pe?36:30,B=p
   for(let k=0;k<3;k++){const a=x0+k*P;d+=D<=0?`H${a+P}`:D>=1?`H${a+P}`:`V${A}H${a+D*P}V${B}H${a+P}`}
   const m=p>2,fx=x0+3*P;let g=T2("5 V",x0-8,A+7,19,FI+" "+CZ)+T2("0",x0-8,B+7,19,FI+" "+CZ)+`<path d="M${x0} ${B}H${fx}" stroke="#AAB4C0" stroke-width="2"/>`+(m?`<path d="${d}" stroke="#1B2A41" stroke-width="5" stroke-linejoin="round"/>`+(p>3?`<path d="M${x0} ${B-(B-A)*D}H${fx}" stroke="#C0392B" stroke-width="3" stroke-dasharray="9 6"/>`:""):T2("?",x0+1.5*P,(A+B)/2+14,44,ME+" "+NE))+T2("onda PWM no pino ~3",x0+1.5*P,B+28,18,ME+" "+CZ);
   /* tecla − no pino 4, à esquerda; + no pino 2, à direita; LED no pino 3, em cima: nenhum fio cruza */
-  const tw=pe?112:146,ty=by+(pe?56:44),tecla=(x,t,q,menos)=>`<g ${botao(toqueBri(e.x,menos),menos?"bmenos":"bmais",menos?"tecla menos":"tecla mais")}><rect x="${x}" y="${ty}" width="${tw}" height="62" rx="12" fill="#F2A900" stroke="#1B2A41" stroke-width="3"/>${T2(t,x+tw/2,ty+40,27,ME+" "+NE)}</g>`+T2(q,x+tw/2,ty+86,pe?17:18,ME+" "+CZ);
+  const agora=briX!==undefined&&briX!==e.x&&o.op!=="0",tw=pe?112:146,ty=by+(pe?56:44),cx=pe?66:92,yg=by+Z*308+20,mostra=(v,f)=>`<animate attributeName="opacity" values="${v};${f}" keyTimes="0;.99" calcMode="discrete" dur="500ms" fill="freeze"/>`;briX=e.x;
+  const tecla=(x,t,q,menos)=>{const ja=agora&&(o.op==="-")===!!menos,X=x+cx;return `<g ${botao(toqueBri(e.x,menos),menos?"bmenos":"bmais",menos?"tecla menos":"tecla mais").replace('class="gr"','class="gr tk"')}><rect x="${x}" y="${ty}" width="${tw}" height="80" rx="12" fill="#F2A900" stroke="#1B2A41" stroke-width="3"/>${T2(t,x+(pe?33:43),ty+49,pe?24:27,ME+" "+NE)}<g class="ab" ${ja?'opacity="0"':""}>${ja?mostra(0,1):""}${contato(X,ty+40,0)}</g><g class="fe" opacity="${ja?1:0}">${ja?mostra(1,0):""}${contato(X,ty+40,1)}</g></g>`+(pe?T2(q,x+tw/2,yg+20,17,ME+" "+CZ):T2(q,X+(menos?-8:8),ty+100,17,(menos?FI:"")+" "+CZ))};
   const xm=pe?6:90,xM=pe?424:640,C0=bx+Z*pinoX("3"),ly=by-96,b=p>1?D:0,nt=k=>k+(k===1?" toque":" toques"),hf=by-14;
-  g+=fio(bx,by,Z,"4",hf,xm+tw/2,ty,CORF[1])+fio(bx,by,Z,"2",hf,xM+tw/2,ty,CORF[2])+`<path d="M${C0} ${by+Z*35}V${ly+34}" stroke="${CORF[0]}" stroke-width="3.5"/>`;
+  g+=fio(bx,by,Z,"4",hf,xm+cx,ty+16,CORF[1])+fio(bx,by,Z,"2",hf,xM+cx,ty+16,CORF[2])+fioGND(bx,by,Z,236,yg,xm+cx,ty+64)+fioGND(bx,by,Z,267,yg,xM+cx,ty+64)+(pe?"":T2("GND",bx-10,yg-6,16,FI+" "+CZ)+T2("GND",bx+Z*542+10,yg-6,16,CZ))+`<path d="M${C0} ${by+Z*35}V${ly+34}" stroke="${CORF[0]}" stroke-width="3.5"/>`;
   g+=(b?`<circle cx="${C0}" cy="${ly}" r="${30+22*b}" fill="#E5383B" opacity="${.05+.4*b}"/>`:"")+`<path d="M${C0-28} ${ly+24}V${ly-4}a28 28 0 0 1 56 0V${ly+24}Z" fill="#fff"/><path d="M${C0-28} ${ly+24}V${ly-4}a28 28 0 0 1 56 0V${ly+24}Z" fill="#E5383B" fill-opacity="${.12+.88*b}" stroke="#1B2A41" stroke-width="3"/><rect x="${C0-34}" y="${ly+24}" width="68" height="11" rx="3" fill="#F3B5B5" stroke="#1B2A41" stroke-width="3"/>`+T2("pino ~3",C0+44,ly+36,17,CZ);
-  g+=tecla(xm,"− 32",(pe?"4: ":"pino 4: ")+nt(o.k),1)+tecla(xM,"+ 32",(pe?"2: ":"pino 2: ")+nt(o.m),0)+unoMini(bx,by,Z,{4:CORF[1],3:CORF[0],2:CORF[2]});
+  g+=tecla(xm,"− 32",(pe?"4: ":"pino 4: ")+nt(o.k),1)+tecla(xM,"+ 32",(pe?"2: ":"pino 2: ")+nt(o.m),0)+unoMini(bx,by,Z,{4:CORF[1],3:CORF[0],2:CORF[2],GND:"#1B2A41",GND2:"#1B2A41"});
   const vx=pe?132:744,vy=pe?206:46,bw=pe?200:220;
-  g+=T2(p>1?"brilho = "+o.b:"brilho = ?",vx,vy,pe?28:32,`${ME} ${NE} ${LAR}`)+`<rect x="${vx-bw/2}" y="${vy+18}" width="${bw}" height="16" rx="8" fill="#DCE2E9"/>`+(b?`<rect x="${vx-bw/2}" y="${vy+18}" width="${bw*b}" height="16" rx="8" fill="#F2A900"/>`:"")+T2("0",vx-bw/2,vy+54,17,CZ)+T2("255",vx+bw/2,vy+54,17,FI+" "+CZ)+SEMG(pe?270:xm-10,by+(pe?182:158),pe?ME:"");
-  return `<svg viewBox="${pe?"0 14 542 468":"10 6 866 322"}" fill="none" role="group" aria-label="Teclas mais e menos, Arduino Uno, onda PWM e LED">${g}</svg>`}
+  g+=T2(p>1?"brilho = "+o.b:"brilho = ?",vx,vy,pe?28:32,`${ME} ${NE} ${LAR}`)+`<rect x="${vx-bw/2}" y="${vy+18}" width="${bw}" height="16" rx="8" fill="#DCE2E9"/>`+(b?`<rect x="${vx-bw/2}" y="${vy+18}" width="${bw*b}" height="16" rx="8" fill="#F2A900"/>`:"")+T2("0",vx-bw/2,vy+54,17,CZ)+T2("255",vx+bw/2,vy+54,17,FI+" "+CZ)+SEML(pe?275:870,pe?yg+20:128,pe?14:15,pe?ME:FI);
+  return `<svg viewBox="${pe?"0 14 542 476":"10 6 866 326"}" fill="none" role="group" aria-label="Teclas mais e menos, Arduino Uno, onda PWM e LED">${g}</svg>`}
 /* ===== 06B a 06E: programas passo a passo; à esquerda o código, com a linha da vez em destaque, e à direita a montagem, em 400 de largura ===== */
 const telaProg=(cod,W,z,zp,g,H,rot)=>{const pe=retrato(),h=cod.length*(pe?zp:z)*1.5+22;return `<svg viewBox="${pe?`-4 -4 548 ${h+H+20}`:`-4 -4 ${W+422} ${Math.max(h,H)+8}`}" fill="none" role="group" aria-label="${rot}">${codigo(cod,0,0,pe?540:W,pe?zp:z)}<g transform="translate(${pe?`70 ${h+12}`:`${W+14} 0`})">${g}</g></svg>`};
 const linProg=(t,ls,cinza=[])=>t.split("\n").map((q,k)=>[q||" ",ls.includes(k)?1:cinza.includes(k)?2:0]);
@@ -579,24 +585,25 @@ function painelWhile(e){const o=enquanto(e.x),p=Math.min(passo(e),o.L.length),fi
 function botaoP(x){const [t,a]=x.split(";"),ap=+a,niv=ap?"LOW":"HIGH",ok=niv===t;return {t,ap,niv,ok}}
 const passosBot=x=>{const o=botaoP(x);return [[o.ap?"apertado: o botão liga ao GND":"solto: o pull-up liga ao 5 V",`pino 7 = <strong>${o.niv}</strong>`],[`digitalRead(7) == ${o.t} ?`,`${o.niv} == ${o.t}: <strong>${o.ok?"verdadeiro":"falso"}</strong>`],[o.ok?"bloco do if":"bloco do else",`<strong>LED ${o.ok?"aceso":"apagado"}</strong>`]]};
 function desBotao(e){const o=botaoP(e.x),p=passo(e),bx=78,by=24,Z=.45,x=o.t+";"+(o.ap?0:1),cor=p>0?o.ap?"#1B2A41":"#C0392B":"#5C6B7A";
-  let g=fio(bx,by,Z,"13",by-12,32,72,CORF[0])+ledProg(32,94,p>2&&o.ok,"",22)+T2("LED",32,140,17,ME+" "+NE)+T2("13",32,160,16,ME+" "+CZ)+fio(bx,by,Z,"7",by-12,360,64,CORF[1])+unoMini(bx,by,Z,{13:CORF[0],7:CORF[1]})+ledL(bx,by,Z,p>2&&o.ok);
-  g+=`<g ${botao(x,"bot","botão, "+(o.ap?"apertado":"solto"))}><rect x="326" y="64" width="68" height="60" rx="9" fill="#DCE2E9" stroke="#1B2A41" stroke-width="3"/><circle cx="360" cy="94" r="${o.ap?17:21}" fill="${o.ap?"#F2A900":"#25282C"}" stroke="#1B2A41" stroke-width="3"/></g>`+T2(o.ap?"apertado":"solto",360,146,17,ME+" "+NE)+T2("clique",360,166,15,ME+" "+CZ);
+  let g=fio(bx,by,Z,"13",by-12,32,72,CORF[0])+ledProg(32,94,p>2&&o.ok,"",22)+T2("LED",32,140,17,ME+" "+NE)+T2("13",32,160,16,ME+" "+CZ)+fio(bx,by,Z,"7",by-12,350,82,CORF[1])+`<path d="M${bx+Z*267} ${by+Z*308}V186H350V118" stroke="#1B2A41" stroke-width="3.5" stroke-linejoin="round"/>`+T2("GND",190,193,17,FI+" "+NE)+unoMini(bx,by,Z,{13:CORF[0],7:CORF[1],GND2:"#1B2A41"})+ledL(bx,by,Z,p>2&&o.ok);
+  /* botão: um contato no pino 7, o outro no GND da placa; a barra só encosta nos dois quando apertado */
+  const cb=o.ap?350:365;g+=`<g ${botao(x,"bot","botão, "+(o.ap?"apertado: liga o pino 7 ao GND":"solto: contato aberto"))}><rect x="326" y="60" width="72" height="80" rx="9" fill="${o.ap?"#FCE9B8":"#DCE2E9"}" fill-opacity=".55" stroke="#1B2A41" stroke-width="3"/><path d="M350 58V80M350 120V142" stroke="#1B2A41" stroke-width="4"/><path d="M${cb} 78V122" stroke="#1B2A41" stroke-width="6" stroke-linecap="round"/><path d="M${cb} 100h16" stroke="#1B2A41" stroke-width="3"/><rect x="${cb+15}" y="84" width="10" height="32" rx="3" fill="#F2A900" stroke="#1B2A41" stroke-width="2"/><circle cx="350" cy="82" r="5.500" fill="#fff" stroke="#1B2A41" stroke-width="3"/><circle cx="350" cy="118" r="5.500" fill="#fff" stroke="#1B2A41" stroke-width="3"/></g>`+T2(o.ap?"apertado":"solto",362,206,17,ME+" "+NE)+T2("clique",362,223,15,ME+" "+CZ)+(p>0?T2(o.ap?"0 V":"5 V",358,40,18,`${NE} style="fill:${cor}"`):"");
   /* o caminho da tensão: 5 V, pull-up interno, pino 7, botão, GND */
-  const y=240;g+=SEMG(200,192,ME)+T2("5 V",4,y+6,18,NE)+`<path d="M40 ${y}H70M150 ${y}H262" stroke="${p>0&&!o.ap?"#C0392B":"#1B2A41"}" stroke-width="4"/><path d="M70 ${y}l6 -10l12 20l12 -20l12 20l12 -20l12 20l8 -10h6" stroke="#1B2A41" stroke-width="3" stroke-linejoin="round"/><path d="M262 ${y}${o.ap?"H316":"L312 "+(y-24)}M318 ${y}H346" stroke="#1B2A41" stroke-width="4" stroke-linecap="round"/><circle cx="262" cy="${y}" r="5" fill="#1B2A41"/><circle cx="318" cy="${y}" r="5" fill="#1B2A41"/>`+T2("GND",352,y+6,18,NE)+T2("pull-up do chip",110,y+34,16,ME+" "+CZ)+T2("botão",292,y+34,16,ME+" "+CZ)+`<circle cx="206" cy="${y}" r="9" fill="${cor}" stroke="#fff" stroke-width="2"/>`+T2(p>0?`pino 7: ${o.niv}`:"pino 7: ?",206,y-20,20,`${ME} ${NE} style="fill:${cor}"`);
-  return telaProg(linProg(`void setup() {\n  pinMode(7, INPUT_PULLUP);\n  pinMode(13, OUTPUT);\n}\nvoid loop() {\n  if (digitalRead(7) == ${o.t})\n    digitalWrite(13, HIGH);\n  else\n    digitalWrite(13, LOW);\n}`,p>2?[o.ok?6:8]:p>0?[5]:[1]),420,18,20,g,284,"Botão com pull-up interno e LED")}
+  const y=258;g+=T2("resistor e GND do LED omitidos",190,214,15,ME+" "+CZ)+T2("5 V",4,y+6,18,NE)+`<path d="M40 ${y}H70" stroke="${p>0?"#C0392B":"#1B2A41"}" stroke-width="4"/><path d="M150 ${y}H262" stroke="${p>0&&!o.ap?"#C0392B":"#1B2A41"}" stroke-width="4"/><path d="M70 ${y}l6 -10l12 20l12 -20l12 20l12 -20l12 20l8 -10h6" stroke="#1B2A41" stroke-width="3" stroke-linejoin="round"/><path d="M262 ${y}${o.ap?"H316":"L312 "+(y-24)}M318 ${y}H346" stroke="#1B2A41" stroke-width="4" stroke-linecap="round"/><circle cx="262" cy="${y}" r="5" fill="#1B2A41"/><circle cx="318" cy="${y}" r="5" fill="#1B2A41"/>`+T2("GND",352,y+6,18,NE)+T2("pull-up do chip",110,y+34,16,ME+" "+CZ)+T2("botão",292,y+34,16,ME+" "+CZ)+`<circle cx="206" cy="${y}" r="9" fill="${cor}" stroke="#fff" stroke-width="2"/>`+T2(p>0?`pino 7: ${o.niv}`:"pino 7: ?",206,y-20,20,`${ME} ${NE} style="fill:${cor}"`);
+  return telaProg(linProg(`void setup() {\n  pinMode(7, INPUT_PULLUP);\n  pinMode(13, OUTPUT);\n}\nvoid loop() {\n  if (digitalRead(7) == ${o.t})\n    digitalWrite(13, HIGH);\n  else\n    digitalWrite(13, LOW);\n}`,p>2?[o.ok?6:8]:p>0?[5]:[1]),420,18,20,g,302,"Botão com pull-up interno e LED")}
 /* --- dimmer: a leitura de 0 a 1023 --- */
 const mapa255=v=>Math.floor(v*255/1023),passosDim=x=>{const v=+x,b=mapa255(v),c=v*255/1023;return [["leitura = analogRead(A0)",`<strong>${v}</strong>, ou ${nf(v*5/1023,3)} V`],["conta do map",`${v} × 255 ÷ 1023 ${igual(c)} <strong>${nf(c)}</strong>`],["map descarta a parte decimal",`<strong>brilho = ${b}</strong>`],["analogWrite(9, brilho)",`${b} ÷ 255 ${igual(b/2.55,3)} <strong>${nf(b/2.55,3)}%</strong> do tempo em HIGH`]]};
 function desDim(e){const v=+e.x,p=passo(e),b=mapa255(v),D=p>3?b/255:0,bx=150,by=22,Z=.45,A=238,B=286,x0=58,P=110,cx=48,cy=192,a=(-135+v/1023*270)*Math.PI/180,X=bx+Z*pinoX("A0");let d=`M${x0} ${D>=1?A:B}`;for(let k=0;k<3;k++){const q=x0+k*P;d+=D<=0||D>=1?`H${q+P}`:`V${A}H${q+D*P}V${B}H${q+P}`}
   let g=fio(bx,by,Z,"9",by-10,48,50,CORF[0])+(D?`<circle cx="48" cy="72" r="${26+12*D}" fill="#E5383B" opacity="${.05+.35*D}"/>`:"")+`<circle cx="48" cy="72" r="22" fill="#fff"/><circle cx="48" cy="72" r="22" fill="#E5383B" fill-opacity="${.08+.92*D}" stroke="#1B2A41" stroke-width="3"/>`+T2("LED, ~9",48,116,16,ME+" "+NE)+unoMini(bx,by,Z,{9:CORF[0],A0:"#F2A900"})
    +`<path d="M${X} ${by+Z*308}V${cy}H${cx+30}" stroke="#F2A900" stroke-width="3.5" stroke-linejoin="round"/><circle cx="${cx}" cy="${cy}" r="30" fill="#F3F5F8" stroke="#1B2A41" stroke-width="3"/><path d="M${cx} ${cy}L${cx+24*Math.sin(a)} ${cy-24*Math.cos(a)}" stroke="#1B2A41" stroke-width="5" stroke-linecap="round"/>`+T2("A0: leitura "+v,90,cy+22,18,NE)
    +T2("5 V",x0-8,A+6,16,FI+" "+CZ)+T2("0",x0-8,B+6,16,FI+" "+CZ)+`<path d="M${x0} ${B}H${x0+3*P}" stroke="#AAB4C0" stroke-width="1.5"/>`+(p>3?`<path d="${d}" stroke="#1B2A41" stroke-width="4" stroke-linejoin="round"/>`:T2("?",x0+1.5*P,B-12,34,ME+" "+NE))+T2(p>3?`PWM no pino ~9: ${nf(b/2.55,3)}% em HIGH`:"PWM no pino ~9",x0+1.5*P,B+24,17,ME+" "+CZ);
-  return telaProg(linProg("void loop() {\n  int leitura = analogRead(A0);\n  int brilho  = map(leitura, 0, 1023, 0, 255);\n  analogWrite(9, brilho);\n}",p>3?[3]:p>1?[2]:p?[1]:[]),500,17,18,g+SEMG(200,330,ME),336,"Dimmer: potenciômetro, map e PWM")}
+  return telaProg(linProg("void setup() {\n  pinMode(9, OUTPUT);\n}\nvoid loop() {\n  int leitura = analogRead(A0);\n  int brilho  = map(leitura, 0, 1023, 0, 255);\n  analogWrite(9, brilho);\n}",p>3?[6]:p>1?[5]:p?[4]:[1]),500,17,18,g+SEMG(200,330,ME),336,"Dimmer: potenciômetro, map e PWM")}
 /* --- millis: "m ou d;intervalo"; o toque no botão acontece de 1,3 a 1,6 intervalo --- */
 function milis(x){const [m,t]=x.split(";"),T=+t,L=[];let u=0,ac=0;
-  if(m==="m")for(let k=0;k<7;k++){const t=Math.round(k*T/2),dif=t-u,sim=dif>=T,ua=u;if(sim){u=t;ac=1-ac}L.push({t,ua,dif,sim,ac,l:sim?[4,5,6,7]:[4,9]})}
-  else for(let k=0;k<4;k++){ac=1-ac;L.push({t:k*T,ac,sim:1,l:[3,4,5]})}
+  if(m==="m")for(let k=0;k<7;k++){const t=Math.round(k*T/2),dif=t-u,sim=dif>=T,ua=u;if(sim){u=t;ac=1-ac}L.push({t,ua,dif,sim,ac,l:sim?[6,7,8,9]:[6,11]})}
+  else for(let k=0;k<4;k++){ac=1-ac;L.push({t:k*T,ac,sim:1,l:[5,6,7]})}
   return {m,T,L}}
-const COD_M=(m,T)=>m==="m"?`unsigned long ultimo = 0;\nbool aceso = false;\n\nvoid loop() {\n  if (millis() - ultimo >= ${T}) {\n    ultimo = millis();\n    aceso = !aceso;\n    digitalWrite(13, aceso);\n  }\n  // aqui dá para ler um botão\n}`:`bool aceso = false;\n\nvoid loop() {\n  aceso = !aceso;\n  digitalWrite(13, aceso);\n  delay(${T});\n  // só aqui dá para ler um botão\n}`;
+const COD_M=(m,T)=>m==="m"?`unsigned long ultimo = 0;\nbool aceso = false;\nvoid setup() {\n  pinMode(13, OUTPUT);\n}\nvoid loop() {\n  if (millis() - ultimo >= ${T}) {\n    ultimo = millis();\n    aceso = !aceso;\n    digitalWrite(13, aceso);\n  }\n  // aqui dá para ler um botão\n}`:`bool aceso = false;\nvoid setup() {\n  pinMode(13, OUTPUT);\n}\nvoid loop() {\n  aceso = !aceso;\n  digitalWrite(13, aceso);\n  delay(${T});\n  // só aqui dá para ler um botão\n}`;
 function desMillis(e){const o=milis(e.x),p=Math.min(passo(e),o.L.length),z=o.L[p-1],fim=p===o.L.length,bx=150,by=22,Z=.45,an=e.tudo?pulso([[1,o.T],[0,o.T]]):"",M=o.m==="m",tot=(M?3.2:4)*o.T,K=334/tot,x0=58,X=t=>x0+t*K,S=[];let u=0,n=0;
   for(const q of o.L.slice(0,p))if(q.sim){if(q.t>u)S.push([n,q.t-u]);u=q.t;n=q.ac}
   if(z){const ate=fim?tot:M?z.t:z.t+o.T;if(ate>u)S.push([n,ate-u])}
@@ -604,15 +611,98 @@ function desMillis(e){const o=milis(e.x),p=Math.min(passo(e),o.L.length),z=o.L[p
   g+=T2("lê",x0-8,y+15,16,FI+" "+NE)+`<rect x="${x0}" y="${y}" width="334" height="20" rx="4" fill="#F3F5F8"/>`;
   if(z){if(M)g+=`<rect x="${x0}" y="${y}" width="${Math.max(3,(ag)*K)}" height="20" rx="4" fill="#1F7A4A"/>`;else for(const q of o.L.slice(0,p))g+=`<rect x="${X(q.t)}" y="${y}" width="5" height="20" fill="#1F7A4A"/>`}
   g+=`<rect x="${X(ta)}" y="${y+26}" width="${(tb-ta)*K}" height="20" rx="4" fill="#F2A900"/>`+T2("botão",x0-8,y+42,16,FI+" "+NE)+(ag>=tb?T2(M?"toque visto na hora":"toque perdido: estava no delay",X(tb)+8,y+42,16,`${NE} ${M?VD:VERM}`):"");
-  return telaProg(linProg(COD_M(o.m,o.T),z&&!e.tudo?z.l:[],M?[9]:[6]),450,M?18:19,M?20:20,g,338,"Piscar com millis, volta a volta")}
+  return telaProg(linProg(COD_M(o.m,o.T),z&&!e.tudo?z.l:[],M?[11]:[8]),450,M?17:19,M?20:20,g,338,"Piscar com millis, volta a volta")}
 function painelMillis(e){const o=milis(e.x),p=Math.min(passo(e),o.L.length),fim=p===o.L.length,M=o.m==="m",L=o.L.slice(0,p).map((z,j)=>[M?[nf(z.t,6),nf(z.dif,6),z.sim?"<b>sim</b>":"não",z.ac?"HIGH":"LOW"]:[nf(z.t,6),z.ac?"HIGH":"LOW",`parado ${nf(o.T,6)} ms`],j===p-1&&!e.tudo]);if(!fim)L.push([M?["?","?","?","?"]:["?","?","?"],0]);
   return tabela3(M?["millis()","− ultimo",`≥ ${o.T} ?`,"LED"]:["t (ms)","LED","delay"],L,M?"o loop() roda milhares de vezes; aqui, 7 delas":"o loop() só volta depois do delay")}
+/* ===== 07: montagens que antes só existiam no Wokwi ===== */
+/* --- quatro LEDs em dupla alternada: "ms;ms", e o segundo valor 0 tira o segundo bloco --- */
+function quatro(x){const [a,b]=x.split(";").map(Number),U=[1,0,1,0],V=[0,1,0,1],cod="void setup() {\n  for (int p = 10; p <= 13; p++)\n    pinMode(p, OUTPUT);\n}\nvoid loop() {\n  digitalWrite(13, HIGH); digitalWrite(11, HIGH);\n  digitalWrite(12, LOW);  digitalWrite(10, LOW);\n  delay("+a+");\n"+(b?"  digitalWrite(13, LOW);  digitalWrite(11, LOW);\n  digitalWrite(12, HIGH); digitalWrite(10, HIGH);\n  delay("+b+");\n":"")+"}";
+  const L=[{l:[1,2],N:[0,0,0,0],t:0,c:"pinMode",S:[]}];let t=0,S=[];
+  for(let k=0;k<4;k++){const seg=b&&k%2,N=seg?V:U,d=seg?b:a;L.push({l:seg?[8,9]:[5,6],N,t,c:seg?"bloco 2":"bloco 1",S});t+=d;S=[...S,[N,d]];L.push({l:[seg?10:7],N,t,c:"delay("+d+")",S})}
+  return {a,b,L,cod,T:t}} /* N na ordem 13, 12, 11, 10 */
+function desQuatro(e){const o=quatro(e.x),p=Math.min(passo(e),o.L.length),z=o.L[p-1],bx=168,by=48,Z=.42,us={};let g="";
+  [13,12,11,10].forEach((q,k)=>{const x=146-k*41,an=e.tudo&&o.b?pulso(k%2?[[0,o.a],[1,o.b]]:[[1,o.a],[0,o.b]]):"";us[q]=CORF[k];g+=fio(bx,by,Z,""+q,by-10-k*9,x,82,CORF[k])+ledProg(x,96,z&&z.N[k]||an,an,13)+T2(q,x,134,18,ME+" "+NE);
+    const y=226+(3-k)*31,K=334/o.T;let t=0,d="";g+=T2("pino "+q,56,y+17,15,FI+" "+NE)+`<path d="M62 ${y+20}H396" stroke="#DCE2E9" stroke-width="1.5"/>`;
+    (z?z.S:[]).forEach(([N,ms],j)=>{const yy=N[k]?y:y+20;d+=(j?`V${yy}`:`M62 ${yy}`)+`H${62+(t+=ms)*K}`});if(d)g+=`<path d="${d}" stroke="${CORF[k]}" stroke-width="4" stroke-linejoin="round"/>`});
+  g+=unoMini(bx,by,Z,us)+ledL(bx,by,Z,z&&z.N[0],e.tudo&&o.b?pulso([[1,o.a],[0,o.b]]):"")+SEMG(80,164,ME)+T2(z?`t = ${nf(o.T&&z.t/1000,4)} s`:"",80,192,20,ME+" "+NE+" "+LAR);
+  return telaProg(linProg(o.cod,z&&!e.tudo?z.l:[]),520,16,16.5,g,350,"Quatro LEDs em dupla alternada, linha a linha")}
+function painelQuatro(e){const o=quatro(e.x),p=Math.min(passo(e),o.L.length),h=v=>v?"<b>aceso</b>":"apag.",L=o.L.slice(0,p).map((z,j)=>[[z.c,h(z.N[0]),h(z.N[1])],j===p-1&&!e.tudo]);if(p<o.L.length)L.push([["?","?","?"],0]);
+  return tabela3(["linha","13 e 11","12 e 10"],L.slice(-7),fimProg(o,e)?o.b?`<b>1 ciclo: ${nf((o.a+o.b)/1000)} s</b>`:"sem o bloco 2, nada pisca":"o que cada linha faz")}
+/* --- tecla e LED: "e, i ou s;apertada", com e = pull-up externo, i = interno, s = sem resistor --- */
+function teclaL(x){const [m,a]=x.split(";"),ap=+a,flu=m==="s"&&!ap;return {m,ap,flu,niv:flu?"?":ap?"LOW":"HIGH"}}
+const RUIDO=[[1,130],[0,310],[1,70],[0,90],[1,260],[0,160],[1,50],[0,420]];
+const passosTec=x=>{const o=teclaL(x);return [[o.ap?"apertada: a tecla liga ao GND":o.flu?"solta e sem resistor":"solta: o pull-up liga ao 5 V",o.flu?`<span class="av">pino 2 flutuante</span>`:`pino 2 = <strong>${o.niv}</strong>`],["val == LOW ?",o.flu?`<span class="av">ora sim, ora não</span>`:`${o.niv} == LOW: <strong>${o.ap?"verdadeiro":"falso"}</strong>`],[o.flu?"lê ruído":o.ap?"bloco do if":"bloco do else",o.flu?`<span class="av">LED ao acaso</span>`:`<strong>LED ${o.ap?"aceso":"apagado"}</strong>`]]};
+function desTec(e){const o=teclaL(e.x),p=passo(e),bx=66,by=24,Z=.42,Y0=by+Z*308,x=o.m+";"+(o.ap?0:1),on=p>2&&(o.ap||o.flu),an=p>2&&o.flu?pulso(RUIDO):"",cor=p<1?"#5C6B7A":o.flu?"#C26A00":o.ap?"#1B2A41":"#C0392B",us={13:CORF[0],2:CORF[1],GND2:"#1B2A41"};
+  const RZ=(x,y,v)=>v?`<path d="M${x} ${y}l-9 6l18 11l-18 11l18 11l-18 11l9 6" stroke="#1B2A41" stroke-width="3" stroke-linejoin="round"/>`:`<path d="M${x} ${y}l6 -10l12 20l12 -20l12 20l12 -20l12 20l8 -10h6" stroke="#1B2A41" stroke-width="3" stroke-linejoin="round"/>`;
+  let g=fio(bx,by,Z,"13",by-12,28,72,CORF[0])+ledProg(28,94,on,an,20)+T2("LED",28,138,17,ME+" "+NE)+T2("13",28,158,16,ME+" "+CZ)+fio(bx,by,Z,"2",by-12,330,82,CORF[1])+`<path d="M${bx+Z*267} ${Y0}V180H330V118" stroke="#1B2A41" stroke-width="3.500" stroke-linejoin="round"/>`;
+  if(o.m==="e"){us["5V"]="#C0392B";g+=`<path d="M330 ${by-12}H388V68M388 124V198H${bx+Z*205}V${Y0}" stroke="#C0392B" stroke-width="3.500" stroke-linejoin="round"/><circle cx="330" cy="${by-12}" r="5" fill="${CORF[1]}"/>`+RZ(388,68,1)+T2("10 kΩ",398,216,16,FI+" "+NE)}
+  g+=unoMini(bx,by,Z,us)+ledL(bx,by,Z,on,an);
+  const cb=o.ap?330:345;g+=`<g ${botao(x,"tec","tecla, "+(o.ap?"apertada: liga o pino 2 ao GND":"solta: contato aberto"))}><rect x="309" y="60" width="66" height="80" rx="9" fill="${o.ap?"#FCE9B8":"#DCE2E9"}" fill-opacity=".55" stroke="#1B2A41" stroke-width="3"/><path d="M330 58V80M330 120V142" stroke="#1B2A41" stroke-width="4"/><path d="M${cb} 78V122" stroke="#1B2A41" stroke-width="6" stroke-linecap="round"/><path d="M${cb} 100h12" stroke="#1B2A41" stroke-width="3"/><rect x="${cb+11}" y="84" width="10" height="32" rx="3" fill="#F2A900" stroke="#1B2A41" stroke-width="2"/><circle cx="330" cy="82" r="5.500" fill="#fff" stroke="#1B2A41" stroke-width="3"/><circle cx="330" cy="118" r="5.500" fill="#fff" stroke="#1B2A41" stroke-width="3"/></g>`+T2((o.ap?"apertada":"solta")+" (clique)",328,o.m==="e"?234:206,16,ME+" "+NE);
+  g+=T2("resistor e GND do LED omitidos",4,222,15,CZ);
+  const y=286,sem=o.m==="s";g+=T2("5 V",4,y+6,18,NE)+`<path d="M40 ${y}H70" stroke="${p>0&&!sem?"#C0392B":"#1B2A41"}" stroke-width="4"/>`+(sem?`<path d="M150 ${y}h-14M70 ${y}h14" stroke="#1B2A41" stroke-width="4" stroke-linecap="round"/>`+T2("aberto",110,y+6,16,ME+" "+VERM):RZ(70,y))+`<path d="M150 ${y}H262" stroke="${p>0&&!o.ap&&!o.flu?"#C0392B":"#1B2A41"}" stroke-width="4"/><path d="M262 ${y}${o.ap?"H316":"L312 "+(y-24)}M318 ${y}H346" stroke="#1B2A41" stroke-width="4" stroke-linecap="round"/><circle cx="262" cy="${y}" r="5" fill="#1B2A41"/><circle cx="318" cy="${y}" r="5" fill="#1B2A41"/>`+T2("GND",352,y+6,18,NE)+T2({e:"10 kΩ externo",i:"pull-up do chip",s:"sem resistor"}[o.m],110,y+34,16,ME+" "+CZ)+T2("tecla",292,y+34,16,ME+" "+CZ)+`<circle cx="206" cy="${y}" r="9" fill="${cor}" stroke="#fff" stroke-width="2"/>`+T2(p>0?o.flu?"flutuante":`pino 2: ${o.niv}`:"pino 2: ?",206,y-20,20,`${ME} ${NE} style="fill:${cor}"`);
+  return telaProg(linProg(`const int ledPin = 13;\nconst int inputPin = 2;\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  pinMode(inputPin, ${o.m==="i"?"INPUT_PULLUP":"INPUT"});\n}\nvoid loop() {\n  int val = digitalRead(inputPin);\n  if (val == LOW)\n    digitalWrite(ledPin, HIGH);\n  else\n    digitalWrite(ledPin, LOW);\n}`,p>2?o.flu?[9,11]:[o.ap?9:11]:p>1?[8]:p?[7]:[4]),420,17,19,g,330,"Tecla no pino 2 e LED no pino 13")}
+/* --- um LED por toque: número de toques --- */
+const passosToq=x=>{const n=+x,s=n%5;return n?[["estado antes do toque",`<strong>${(n-1)%5}</strong>`],[`(${(n-1)%5} + 1) % 5`,`estado = <strong>${s}</strong>`],[`acende se i == ${s} − 1`,s?`i = ${s-1}: <strong>LED${s}</strong>, pino ${9+s}`:"nenhum: <strong>todos apagados</strong>"]]:[["antes do 1º toque","estado = <strong>0</strong>"],["(estado + 1) % 5","espera um toque"],["LEDs","<strong>todos apagados</strong>"]]};
+function desToq(e){const n=+e.x,s=n%5,p=passo(e),bx=168,by=48,Z=.42,us={2:CORF[5]};let g="";
+  [13,12,11,10].forEach((q,k)=>{const x=146-k*41,at=p>2&&s===4-k;us[q]=CORF[k];g+=fio(bx,by,Z,""+q,by-10-k*9,x,82,CORF[k])+ledProg(x,96,at,"",13)+T2("LED"+(4-k),x,134,15,ME+" "+NE)+T2(q,x,152,15,ME+" "+CZ)});
+  const X=bx+Z*267;g+=fio(bx,by,Z,"2",by-12,398,232,CORF[5])+`<path d="M398 232H372" stroke="${CORF[5]}" stroke-width="3.500"/><path d="M${X} ${by+Z*308}V206" stroke="#1B2A41" stroke-width="3.500" stroke-linejoin="round"/>`+T2("GND",X+8,201,16,NE)+unoMini(bx,by,Z,us);
+  g+=`<g ${botao(""+(n>98?0:n+1),"toq","tecla: mais um toque")}><rect x="244" y="206" width="128" height="56" rx="12" fill="#F2A900" stroke="#1B2A41" stroke-width="3"/>${T2("tecla",308,242,26,ME+" "+NE)}</g>`+T2("clique: 1 toque",308,284,16,ME+" "+CZ)+T2(n+(n===1?" toque":" toques"),80,236,30,ME+" "+NE+" "+LAR)+T2(p>1||!n?"estado = "+s:"estado = ?",80,266,22,ME+" "+NE)+SEMG(80,186,ME).replace("GND e resistores","GND e resistores dos LEDs").replace(" omitidos","");
+  g+=T2("omitidos",80,204,15,ME+" "+CZ);
+  for(let k=0;k<5;k++){const x=26+k*82;g+=`<circle cx="${x+10}" cy="318" r="17" fill="${p>1&&k===s?"#F2A900":"#fff"}" stroke="${p>1&&k===s?"#1B2A41":"#AAB4C0"}" stroke-width="3"/>`+T2(k,x+10,325,19,ME+" "+NE)+(k<4?T2("→",x+51,325,20,ME+" "+CZ):"")}g+=T2("depois do 4, volta ao 0",200,356,16,ME+" "+CZ);
+  return telaProg(linProg("int leds[4] = {10, 11, 12, 13};\nint estado = 0;\nvoid setup() {\n  pinMode(2, INPUT_PULLUP);\n  for (int i = 0; i < 4; i++)\n    pinMode(leds[i], OUTPUT);\n}\n// no loop(), a cada toque:\nestado = (estado + 1) % 5;\nfor (int i = 0; i < 4; i++)\n  digitalWrite(leds[i], i == estado - 1);",!n?[1]:p>2?[10]:p>1?[8]:[],[7]),470,18,19,g,362,"Cada toque acende o LED seguinte")}
+/* --- potenciômetro define o tempo do pisca: a leitura --- */
+const passosPot=x=>{const v=+x;return [["val = analogRead(A0)",`<strong>${v}</strong>`],["aceso: delay(val)",`<strong>${v} ms</strong>`],["apagado: delay(val)",`<strong>${v} ms</strong>`],["período: 2 × val",v?`<strong>${nf(2*v,5)} ms</strong>, ${igual(500/v)==="="?"":"≈ "}${nf(500/v)} por s`:"microssegundos: <strong>meio brilho</strong>"]]};
+function desPot(e){const v=+e.x,p=passo(e),bx=150,by=22,Z=.45,cx=48,cy=192,a=(-135+v/1023*270)*Math.PI/180,X=bx+Z*pinoX("A0"),rap=v<20,an=p>3&&!rap?pulso([[1,v],[0,v]]):"",on=p>1&&p!==3,x0=58,K=334/3000,A=236,B=280;
+  let g=fio(bx,by,Z,"13",by-10,48,50,CORF[0])+`<g opacity="${p>3&&rap?.5:1}">${ledProg(48,72,on,an,22)}</g>`+T2("LED, 13",48,122,16,ME+" "+NE)+unoMini(bx,by,Z,{13:CORF[0],A0:"#F2A900"})+`<g opacity="${p>3&&rap?.5:1}">${ledL(bx,by,Z,on,an)}</g>`
+   +`<path d="M${X} ${by+Z*308}V${cy}H${cx+30}" stroke="#F2A900" stroke-width="3.500" stroke-linejoin="round"/><circle cx="${cx}" cy="${cy}" r="30" fill="#F3F5F8" stroke="#1B2A41" stroke-width="3"/><path d="M${cx} ${cy}L${cx+24*Math.sin(a)} ${cy-24*Math.cos(a)}" stroke="#1B2A41" stroke-width="5" stroke-linecap="round"/>`+T2("A0: leitura "+v,90,cy+22,18,NE)
+   +T2("HIGH",x0-8,A+6,16,FI+" "+NE)+T2("LOW",x0-8,B+6,16,FI+" "+NE)+`<path d="M${x0} ${B}H392" stroke="#AAB4C0" stroke-width="1.500"/>`;
+  if(p<2)g+=T2("?",225,B-10,34,ME+" "+NE);else if(rap)g+=`<rect x="${x0}" y="${A}" width="334" height="${B-A}" fill="#1B2A41" opacity=".3"/>`+T2(p>3?"rápido demais: o olho vê a média":"liga e desliga sem parar",225,A+29,18,ME+" "+NE);
+  else{const fim=p>3?3000:p>2?2*v:v;let t=0,n=1,d=`M${x0} ${A}`;while(t<fim){t=Math.min(fim,t+v);d+=`H${x0+t*K}`;if(t<fim)d+=`V${(n=1-n)?A:B}`}g+=`<path d="${d}" stroke="#1B2A41" stroke-width="4" stroke-linejoin="round"/>`}
+  g+=[0,1,2,3].map(k=>T2(k+" s",x0+k*1000*K,B+24,15,(k===3?FI:ME)+" "+CZ)).join("")+SEMG(225,B+46,ME);
+  return telaProg(linProg("int potPin = A0;\nint ledPin = 13;\nint val = 0;\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\nvoid loop() {\n  val = analogRead(potPin);\n  digitalWrite(ledPin, HIGH);\n  delay(val);\n  digitalWrite(ledPin, LOW);\n  delay(val);\n}",p>3?[]:p>2?[10,11]:p>1?[8,9]:p?[7]:[4]),420,17,19,g,332,"Potenciômetro define o tempo do pisca-pisca")}
+/* --- contador no Monitor Serial: "n ou p;ms", com n = println e p = print --- */
+function contaS(x){const [m,t]=x.split(";"),T=+t;return {m,T,L:Array.from({length:10},(_,k)=>({k,t:k*T}))}}
+function desConta(e){const o=contaS(e.x),p=Math.min(passo(e),10),bx=0,by=30,Z=.36,ln=o.m==="n";
+  let g=`<path d="M${bx+6} ${by+42}H-2V206H208" stroke="#5A6675" stroke-width="6" stroke-linejoin="round"/>`+unoMini(bx+4,by,Z)+T2("cabo USB",100,196,17,ME+" "+CZ)+T2(p?"number = "+(p-1):"number = 0",100,250,24,ME+" "+NE+" "+LAR)+T2(p?"t = "+nf((p-1)*o.T/1000,4)+" s":"",100,280,19,ME+" "+CZ);
+  g+=`<rect x="208" y="4" width="190" height="308" rx="10" fill="#fff" stroke="#1B2A41" stroke-width="3"/><path d="M208 38V14a10 10 0 0 1 10 -10H388a10 10 0 0 1 10 10V38Z" fill="#1B2A41"/>`+T2("Monitor Serial",303,27,18,`${ME} ${NE} style="fill:#fff"`)+T2("9600 bps",388,304,14,FI+" "+CZ);
+  const c=(t,x,y,f)=>`<text x="${x}" y="${y}" font-size="19" style="${MONO}fill:${f?"#C26A00":"#1B2A41"}" ${f?NE:""}>${t}</text>`;
+  if(ln)for(let k=0;k<p;k++)g+=c(k,222,62+k*24,k===p-1);else for(let k=0;k<p;k++)g+=c(k,222+k*11.5,62,k===p-1);
+  return telaProg(linProg(`int number = 0;\nvoid setup() {\n  Serial.begin(9600);\n}\nvoid loop() {\n  Serial.${ln?"println":"print"}(number);\n  delay(${o.T});\n  number++;\n}`,p&&!e.tudo?[5,6,7]:p?[]:[2]),400,20,22,g,318,"Contador no Monitor Serial")}
+function painelConta(e){const o=contaS(e.x),p=Math.min(passo(e),10),L=o.L.slice(0,p).map((z,j)=>[[nf(z.t/1000,4),z.k,z.k+1],j===p-1&&!e.tudo]);if(p<10)L.push([["?","?","?"],0]);
+  return tabela3(["t (s)","envia","number++"],L.slice(-7),p>9?`<b>10 números em ${nf(o.T/100)} s</b>`:"uma linha por volta do loop()")}
+/* --- LCD 16x2: tela, fios e Uno; T = duas linhas de 16; cur = [coluna, linha]. --- */
+function telaLcd(T,cur,by,extra=""){const bx=86,Z=.42,q=["12","11","5","4","3","2"],us={A0:extra&&"#F2A900"},c=22,x0=24;let g=`<rect x="1" y="1" width="398" height="118" rx="8" fill="#1F7A4A" stroke="#1B2A41" stroke-width="2"/><rect x="14" y="10" width="372" height="82" rx="5" fill="#1D3FA8" stroke="#1B2A41" stroke-width="3"/>`;
+  for(let l=0;l<2;l++)for(let k=0;k<16;k++){const x=x0+k*c,y=16+l*36,t=(T[l]||"")[k]||" ",ce=x+c/2-.5;g+=`<rect x="${x}" y="${y}" width="${c-2}" height="32" rx="2" fill="#2F57CC"/>`;
+    if(t!==" ")g+=`<text x="${ce}" y="${y+24}" text-anchor="middle" font-size="23" style="${MONO}fill:#fff" font-weight="700">${esc(t)}</text>`;
+    if(cur&&cur[0]===k&&cur[1]===l)g+=`<path d="M${x+2} ${y+29}h${c-6}" stroke="#F7C948" stroke-width="3.500"/>`}
+  const P=q.map((n,k)=>[bx+Z*pinoX(n),96+k*42]),D=P.filter(a=>a[1]>a[0]).length,E=6-D;let id=0,ie=0;
+  P.forEach(([a,x],k)=>{const h=x>a?126+(id++)*5:126+(E-1-ie++)*5;us[q[k]]=CORF[k];g+=`<path d="M${a} ${by+Z*35}V${h+2}H${x}V114" stroke="${CORF[k]}" stroke-width="3" stroke-linejoin="round"/>`+T2(["RS","E","D4","D5","D6","D7"][k],x,110,15,`${ME} ${NE} style="fill:#fff"`)});
+  return g+extra+unoMini(bx,by,Z,us)}
+function lcdP(x){const h="#include <LiquidCrystal.h>\nLiquidCrystal lcd(12, 11, 5, 4, 3, 2);\n",V="",L=[];const ad=(l,c,d,A,B,cur)=>L.push({l,c,d,T:[A,B],cur});
+  if(x==="h"){ad([4],"begin(16, 2)","tela limpa, cursor em (0, 0)",V,V,[0,0]);ad([5],"print","12 caracteres na linha 0","hello world!",V,[12,0]);for(let s=0;s<4;s++){ad([8],"setCursor(0, 1)","coluna 0, linha 1","hello world!",s?""+(s-1):V,[0,1]);ad([9,10,11],`print(${s})`,"depois espera 1 s","hello world!",""+s,[1,1])}
+    return {L,cod:h+"int seconds = 0;\nvoid setup() {\n  lcd.begin(16, 2);\n  lcd.print(\"hello world!\");\n}\nvoid loop() {\n  lcd.setCursor(0, 1);\n  lcd.print(seconds);\n  delay(1000);\n  seconds += 1;\n}",fim:"os segundos na linha de baixo"}}
+  if(x==="e"){ad([3],"begin(16, 2)","cursor em (0, 0)",V,V,[0,0]);ad([4],"Eletronica","10 letras, colunas 0 a 9","Eletronica",V,[10,0]);ad([4],"espaço","coluna 10","Eletronica ",V,[11,0]);ad([4],"Digit","chegou à coluna 15","Eletronica Digit",V,null);ad([4],"al","fora da tela: some","Eletronica Digit",V,null);
+    return {L,cod:h+"void setup() {\n  lcd.begin(16, 2);\n  lcd.print(\"Eletronica Digital\");\n}\nvoid loop() {\n}",fim:"18 caracteres não cabem em 16 colunas"}}
+  ad([3],"begin(16, 2)","cursor em (0, 0)",V,V,[0,0]);ad([4],"print","10 letras na linha 0","Eletronica",V,[10,0]);ad([5],"setCursor(0, 1)","coluna 0, linha 1","Eletronica",V,[0,1]);ad([6],"print","7 letras na linha 1","Eletronica","Digital",[7,1]);
+  return {L,cod:h+"void setup() {\n  lcd.begin(16, 2);\n  lcd.print(\"Eletronica\");\n  lcd.setCursor(0, 1);\n  lcd.print(\"Digital\");\n}\nvoid loop() {\n}",fim:"cabe nas duas linhas"}}
+function desLcd(e){const o=lcdP(e.x),p=Math.min(passo(e),o.L.length),z=o.L[p-1];
+  return telaProg(linProg(o.cod,z?z.l:[]),430,17,18,telaLcd(z?z.T:["",""],z&&z.cur,168)+T2("alimentação e contraste omitidos",200,330,15,ME+" "+CZ),336,"LCD 16x2 ligado ao Arduino Uno")}
+function painelLcd(e){const o=lcdP(e.x),p=Math.min(passo(e),o.L.length),L=o.L.slice(0,p).map((z,j)=>[[esc(z.c),z.d],j===p-1]);if(p<o.L.length)L.push([["?","?"],0]);
+  return tabela3(["escreve","na tela"],L.slice(-5),p>=o.L.length?`<b>${o.fim}</b>`:"o traço amarelo é o cursor")}
+/* --- termômetro: "f ou i;temperatura do sensor"; f = conta em float, i = divisão entre inteiros --- */
+function termo(x){const [m,t]=x.split(";"),C0=+t,q=Math.exp(3950*(1/(C0+273.15)-1/298.15)),a=Math.floor(1024*q/(1+q)),f=m==="f",div=f?1023/a:Math.floor(1023/a),r=div-1,T=1/(Math.log(1/r)/3950+1/298.15)-273.15;return {m,C:C0,a,f,div,r,T,s:T.toFixed(2)}}
+const passosTer=x=>{const o=termo(x),n=(v,k)=>nf(v,k),mais=mn(o.s.replace(".",","));return [["leitura = analogRead(A0)",`<strong>${o.a}</strong>`],[o.f?`1023.0 / ${o.a}: float`:`1023 / ${o.a}: int ÷ int`,o.f?`≈ <strong>${n(o.div,4)}</strong>`:`${n(1023/o.a,4)} vira <span class="av">${o.div}</span>`],["r = divisão − 1",o.f?`r ≈ <strong>${n(o.r,3)}</strong>`:`<span class="av">r = ${o.r}</span>`],["T pela equação beta",o.f?`<strong>${mais} °C</strong>`:`<span class="av">${mais} °C</span>`]]};
+function desTer(e){const o=termo(e.x),p=passo(e),by=168,X=86+.42*pinoX("A0"),y=336,h=Math.max(3,Math.min(44,(o.C+10)/70*44));
+  const ntc=`<path d="M${X} ${by+.42*308}V${y}H74" stroke="#F2A900" stroke-width="3.500" stroke-linejoin="round"/><rect x="30" y="${y-44}" width="44" height="62" rx="7" fill="#DCE2E9" stroke="#1B2A41" stroke-width="3"/><rect x="47" y="${y-36}" width="10" height="44" rx="5" fill="#fff" stroke="#1B2A41" stroke-width="2"/><rect x="49" y="${y+6-h*.86}" width="6" height="${h*.86}" rx="3" fill="#C0392B"/>`+T2("sensor NTC a "+nf(o.C)+" °C",92,y+22,18,NE);
+  return telaProg(linProg(`#include <LiquidCrystal.h>\nLiquidCrystal lcd(12, 11, 5, 4, 3, 2);\nconst float BETA = 3950;\nvoid setup() {\n  lcd.begin(16, 2);\n  lcd.print("Temperatura:");\n}\nvoid loop() {\n  int leitura = analogRead(A0);\n  float r = ${o.f?"1023.0":"1023"} / leitura - 1;\n  float T = 1 / (log(1 / r) / BETA\n            + 1.0 / 298.15) - 273.15;\n  lcd.setCursor(0, 1);\n  lcd.print(T); lcd.print(" C");\n}`,p>3?[10,11,12,13]:p>1?[9]:p?[8]:[5]),430,16,18,telaLcd(["Temperatura:",p>3?o.s+" C":""],null,by,ntc),364,"Termômetro com NTC e LCD")}
 /* ===== 01: visão geral; "?" mostra como usar, e uma letra mostra as atividades daquela aula ===== */
-const lista=a=>C.map((c,j)=>[c,j]).filter(([c])=>c.aula===a),AULAS=()=>Object.keys(AULA).filter(a=>a!=="O");
+/* aulas que reusam atividades de outra: ids na ordem dos slides; nas demais vale o campo aula. A sequência das setas segue o menu */
+const USA={D:"votacao mapa4 bordas grupo8 dontcare pos0",M:"botaopullup adc pwm dimmer millis serial",R:"led quatroleds uno teclaled repique toqueled",Q:"adc divisor pottempo pwm bargraph brilho",L:"serial contadorserial ascii lcd termometro"};
+const lista=a=>USA[a]?USA[a].split(" ").map(i=>{const j=C.findIndex(c=>c.id===i);return [C[j],j]}):C.map((c,j)=>[c,j]).filter(([c])=>c.aula===a),SEQ=()=>Object.keys(AULA).flatMap(a=>lista(a).map(([,j])=>[a,j])),AULAS=()=>Object.keys(AULA).filter(a=>a!=="O");
 function desGuia(e){const cd=(x,t,n,k)=>`<button data-x="${x}" data-k="g${x}" aria-pressed="${e.x===x}"><b>${t}</b><span>${n}</span><small>${k}</small></button>`;
   return `<div class="guia">${cd("?","?","Como usar","4 dicas")}${AULAS().map(a=>{const [t,n]=AULA[a].split(" · "),q=lista(a).length;return cd(a,t,n,q+(q>1?" atividades":" atividade"))}).join("")}</div>`}
 function painelGuia(e){if(e.x==="?")return `<div class="ps pv dicas">${[["Escolha","a aula aqui ou "+(MQ.matches?"na lista do topo":"no menu à esquerda")],["Mexa","clique nas entradas, arraste a barra, digite números"],["Pense antes","“Próximo passo” e “Ocultar saídas” escondem o resultado"],["Confira","a pergunta de cada tela tem “Ver resposta”"]].map((z,k)=>`<div><u>${k+1}</u><span><strong>${z[0]}</strong><small>${z[1]}</small></span></div>`).join("")}</div><p>${C.length-1} atividades em ${AULAS().length} aulas</p>`;
-  return `<div class="ps pv dicas"><b>${AULA[e.x]}</b>${lista(e.x).map(([c,j])=>`<button data-c="${j}" data-k="ir${j}">${c.nome}<i>→</i></button>`).join("")}</div>`}
+  return `<div class="ps pv dicas"><b>${AULA[e.x]}</b>${lista(e.x).map(([c,j])=>`<button data-c="${j}" data-g="${e.x}" data-k="ir${j}">${c.nome}<i>→</i></button>`).join("")}</div>`}
 const tabGrp=(g,h)=>(v,o,e,cur)=>{const m=2**g,at=new Set(o||e.ob?[]:[3,2,1,0].map(j=>cur>>j*g&m-1));
   return `<table class="fino ${g>3?"g":"m g"}"><thead><tr><th>binário</th><th class="o">${h}</th></tr></thead><tbody>${Array.from({length:m},(_,k)=>`<tr class="${at.has(k)?"at":""}" style="cursor:default"><td>${base(k,2,g)}</td><td class="o"><b>${base(k,16)}</b></td></tr>`).join("")}</tbody></table>`};
 const C=[
@@ -1254,7 +1344,49 @@ const C=[
  dec:"0;0;0;0;0",vivo:1,cheia:1,sorte:0,toque:toqueBri,ex:[["do zero","0;0;0;0;0"],["do meio: 128","128;0;0;0;0"],["do máximo: 255","255;0;0;0;0"]],prox:"Próximo passo",tecla:"+ e −, as duas teclas; N, próximo passo; ",tudo:"Todos os passos",ent:[],por:[],led:[],fio:[],
  pas:()=>4,arma:desBri,painel:(v,_,e)=>passos(passosBri(e.x),e),
  q:"Partindo de 0, quantos toques em mais até o brilho máximo? E um toque a mais?",
- r:"Oito: 7 × 32 = 224, e o 8º daria 256, que constrain prende em 255. Mais um toque daria 287 e continua em 255."}
+ r:"Oito: 7 × 32 = 224, e o 8º daria 256, que constrain prende em 255. Mais um toque daria 287 e continua em 255."},
+{id:"quatroleds",aula:"R",nome:"Quatro LEDs alternados",tag:"SAÍDA DIGITAL",tit:"Dois blocos, cada um seguido de um delay",expr:"",
+ dec:"1000;1000",ex:[["dois blocos","1000;1000"],["sem o bloco 2","1000;0"]],sorte:0,prox:"Próxima linha",tecla:"N, próxima linha; ",tudo:"Rodar sem parar",ent:[],por:[],led:[],fio:[],
+ cx:x=>{const o=quatro(x);return [["1º =",o.a,"ms",100,5000,"a",1],...(o.b?[["2º =",o.b,"ms",100,5000,"b",1]]:[])]},monta:(x,V)=>V.a+";"+(V.b??0),
+ pas:x=>quatro(x).L.length,arma:desQuatro,painel:(v,_,e)=>painelQuatro(e),
+ q:"Quantos pinos precisam de pinMode? Sem o segundo bloco, o que os LEDs fariam?",
+ r:"Quatro, um para cada LED; o for faz os quatro. Sem o segundo bloco, nada piscaria: 13 e 11 ficariam sempre acesos, e 12 e 10, sempre apagados."},
+{id:"teclaled",aula:"R",nome:"Tecla acende o LED",tag:"ENTRADA DIGITAL",tit:"Tecla solta lê HIGH, apertada lê LOW, se houver pull-up",expr:"",
+ dec:"e;0",vivo:2,ex:[["pull-up externo","e;0"],["INPUT_PULLUP","i;0"],["sem pull-up","s;0"]],sorte:0,prox:"Próximo passo",tecla:"N, próximo passo; ",tudo:"Todos os passos",ent:[],por:[],led:[],fio:[],
+ pas:()=>3,arma:desTec,painel:(v,_,e)=>passos(passosTec(e.x),e),
+ q:"O LED fica aceso depois de soltar a tecla? E sem o resistor, o que ele faz?",
+ r:"Não: ao soltar, a próxima leitura dá HIGH, e ele apaga. Sem pull-up, a tecla solta deixa o pino flutuante: ele lê ruído, e o LED acende e apaga ao acaso."},
+{id:"toqueled",aula:"R",nome:"Um LED por toque",tag:"CONTAR TOQUES",tit:"Cada toque acende o LED seguinte; o resto por 5 recomeça",expr:"",
+ dec:"0",vivo:2,cheia:1,ex:[["início","0"],["4 toques","4"],["5 toques","5"],["7 toques","7"]],sorte:0,prox:"Próximo passo",tecla:"N, próximo passo; ",tudo:"Todos os passos",ent:[],por:[],led:[],fio:[],
+ cx:x=>[["toques =",+x,"",0,99,"n",1]],monta:(x,V)=>""+V.n,
+ pas:()=>3,arma:desToq,painel:(v,_,e)=>passos(passosToq(e.x),e),
+ q:"Depois de 7 toques, qual LED está aceso? E depois de 9?",
+ r:"Com 7, o LED2: o resto de 7 ÷ 5 é 2. Com 9, o LED4: o resto é 4. São 5 estados: todos apagados mais um para cada LED."},
+{id:"pottempo",aula:"Q",nome:"Pisca com potenciômetro",tag:"ENTRADA ANALÓGICA",tit:"A leitura do potenciômetro vira o tempo do delay",expr:"",
+ dec:"500",vivo:2,ex:[["leitura 200","200"],["leitura 500","500"],["leitura 1000","1000"],["leitura 0","0"]],rotS:"Sortear leitura",prox:"Próximo passo",tecla:"N, próximo passo; ",tudo:"Todos os passos",ent:[],por:[],led:[],fio:[],
+ cx:x=>[["leitura =",+x,"",0,1023,"v",1]],monta:(x,V)=>""+V.v,
+ regua:x=>({min:0,max:1023,passo:1,v:+x,nome:"leitura do potenciômetro",rot:"gire: 0 a 1023"}),poe:(x,v)=>""+v,sorte:al=>""+(al(1024)-1),
+ pas:()=>4,des:desPot,arma:comRegua,painel:(v,_,e)=>passos(passosPot(e.x),e),
+ q:"Com leitura 500, qual é o período? E com leitura 0, o LED pisca, apaga ou fica aceso?",
+ r:"1000 ms: 500 aceso e 500 apagado. Com 0, ele liga e desliga rápido demais para o olho ver: parece aceso, com menos brilho. É a ideia do PWM."},
+{id:"contadorserial",aula:"L",nome:"Contador no Monitor Serial",tag:"MONITOR SERIAL",tit:"println pula de linha; print escreve tudo na mesma",expr:"",
+ dec:"n;500",ex:[["println","n;500"],["print","p;500"]],sorte:0,prox:"Próxima volta",tecla:"N, próxima volta; ",tudo:"Todas as voltas",ent:[],por:[],led:[],fio:[],
+ cx:x=>[["delay =",contaS(x).T,"ms",100,5000,"t",1]],monta:(x,V)=>x[0]+";"+V.t,
+ pas:()=>10,arma:desConta,painel:(v,_,e)=>painelConta(e),
+ q:"Com delay(500), quantos números aparecem em 5 s?",
+ r:"Dez, de 0 a 9: um a cada 0,5 s. O número 10 sai no instante 5 s."},
+{id:"lcd",aula:"L",nome:"LCD 16x2",tag:"DISPLAY LCD",tit:"begin, print e setCursor(coluna, linha), a partir de 0",expr:"",
+ dec:"h",ex:[["hello world","h"],["não cabe","e"],["corrigido","c"]],sorte:0,prox:"Próxima linha",tecla:"N, próxima linha; ",tudo:"Todas as linhas",ent:[],por:[],led:[],fio:[],
+ pas:x=>lcdP(x).L.length,arma:desLcd,painel:(v,_,e)=>painelLcd(e),
+ q:"Quantos caracteres tem “Eletronica Digital”? O que aparece na linha de cima?",
+ r:"São 18, e a linha só mostra 16: aparece “Eletronica Digit”, e o final some. A saída é usar setCursor(0, 1) e escrever “Digital” na linha de baixo."},
+{id:"termometro",aula:"L",nome:"Termômetro com NTC",tag:"TERMÔMETRO",tit:"Um 1023.0 no lugar de 1023 salva a conta",expr:"",
+ dec:"f;24",vivo:2,ex:[["conta em float","f;24"],["conta em int","i;24"],["frio","f;0"],["calor","f;50"]],rotS:"Sortear temperatura",prox:"Próximo passo",tecla:"N, próximo passo; ",tudo:"Todos os passos",ent:[],por:[],led:[],fio:[],
+ cx:x=>[["sensor a",termo(x).C,"°C",-10,60,"c"]],monta:(x,V)=>x[0]+";"+V.c,
+ regua:x=>({min:-10,max:60,passo:1,v:termo(x).C,nome:"temperatura do sensor",rot:"sensor: −10 a 60 °C"}),poe:(x,v)=>x[0]+";"+v,sorte:al=>"f;"+(al(71)-11),
+ pas:()=>4,des:desTer,arma:comRegua,painel:(v,_,e)=>passos(passosTer(e.x),e),
+ q:"A 24 °C, por que a conta em int mostra −273,15? Que leitura o NTC dá a 25 °C?",
+ r:"1023 ÷ 523 entre inteiros dá 1, e r vale 0: a conta vai ao infinito e sobra −273,15. Com 1023.0, a divisão é em float. A 25 °C, a leitura é 512, a metade da escala."}
 ];
 
 /* ===== Expressões: desenho com barras e cálculo ===== */
@@ -1382,7 +1514,7 @@ function mapa(c,e,cur,nivel){
    `<p>${dcA?`<b>${cod}: X, nunca ocorre</b>`:c.duplo&&c.led[1]?`${cod}: original ${e.oculto?"?":nivel}, mínimo ${e.oculto?"?":simula(c,e.ent)[c.led[1][0]]}`:`Célula ${cod}: ${c.led[0][0]} = ${e.oculto?"?":nivel}`}</p>`}
 
 /* ===== Estado ===== */
-const est=C.map(c=>novo(c));let at=0,abre=null; // abre = aula aberta no menu; null = a do circuito atual
+const est=C.map(c=>novo(c));let at=0,abre=null,grupo=C[0].aula; // grupo = aula pela qual se chegou à atividade; abre = aula aberta no menu; null = o grupo
 function novo(c){const e={ent:Object.fromEntries(c.ent.map(x=>[x[0],x[3]||0])),visto:new Set(),tudo:!!c.cheia||!!c.mapa&&!c.mapa.tab,tabela:!c.mapa||!!c.mapa.tab,expr:!c.segredo,oculto:!!c.oculto,resp:false,n:c.nb,nv:new Set([c.nb]),t:0,x:c.dec,p:0,ob:false};return e}
 const MQ=matchMedia("(max-width:820px),(max-height:480px)");
 const $=i=>document.getElementById(i);
@@ -1465,15 +1597,16 @@ function desenha(){
    (c.expr?(c.mapa&&c.segredo?bt("expr",e.expr?"Ocultar solução":"Mostrar solução"):bt("expr","Expressões",e.expr)):"")+(c.umaPor?bt("multi","Duas teclas juntas",!!e.multi):"")+(c.dual?bt("dual","Símbolos duais",!!e.dual):"")+(c.dec?"":bt("oculto",(e.oculto?"Revelar ":"Ocultar ")+(c.grp?"algarismos":c.bits?"valores":"saídas"),null,!temTab&&e.oculto?"p":""))+(c.guia?"":bt("zera","Recomeçar"))+bt("lista","Lista",!document.body.classList.contains("semlista"))+(document.fullscreenEnabled?bt("cheia","Tela cheia"):"");
   $("q").innerHTML=frase(c.q);$("r").innerHTML=frase(typeof c.r==="function"?c.r(v):c.r);$("r").hidden=!e.resp;$("resp").textContent=e.resp?"Ocultar resposta":"Ver resposta";
   $("fonte").innerHTML=c.fonte?"Fonte: "+c.fonte.replace("Circuito: ",""):"";
-  $("sel").value=at;
-  const aba=abre||c.aula;let nv="",ua="";C.forEach((k,j)=>{if(k.aula!==ua){nv+=`<h2><button data-a="${k.aula}" data-k="a${k.aula}" aria-expanded="${k.aula===aba}">${AULA[k.aula]}</button></h2>`;ua=k.aula}if(k.aula===aba)nv+=`<button data-c="${j}" data-k="c${j}" aria-current="${j===at}">${k.nome}</button>`});
+  if(!lista(grupo).some(z=>z[1]===at))grupo=C[at].aula;$("sel").value=grupo+at;
+  const aba=abre||grupo;let nv="";for(const a in AULA){nv+=`<h2><button data-a="${a}" data-k="a${a}" aria-expanded="${a===aba}">${AULA[a]}</button></h2>`;if(a===aba)for(const [k,j] of lista(a))nv+=`<button data-c="${j}" data-g="${a}" data-k="c${j}" aria-current="${j===at&&a===grupo}">${k.nome}</button>`}
   const rol=$("nav").scrollTop;$("nav").innerHTML=nv+"<p>Teclas: "+(c.tecla?c.tecla:c.ascii?"digite um caractere para ver o código; ":c.nb?"+ e −, número de bits; N, próxima combinação; ":c.bits?"1 a 4 mudam os bits, da esquerda para a direita; N, contar; ":temTab?(c.teclado?"0 a 9 apertam as teclas":c.num?`1 a ${c.ent.length} mudam as entradas, na ordem ${c.ent.map(x=>limpo(x[0])).join(", ")}`:"as letras mudam as entradas")+"; N, próxima combinação; ":"")+"← e →, "+(c.bits||c.dec?"outra atividade":"outro circuito")+(c.ascii||c.ent.some(x=>x[0]==="F")?"":"; F, tela cheia")+".</p>";$("nav").classList.remove("cheio");$("nav").classList.toggle("cheio",$("nav").scrollHeight>$("nav").clientHeight);$("nav").scrollTop=rol;$("nav").querySelector("[aria-current=true]")?.scrollIntoView({block:"nearest"});
   if(foco)document.querySelector(`[data-k="${foco}"]`)?.focus({preventScroll:true});
 }
 const w0=q=>q.t==="XNOR"?39:q.t==="XOR"?43:q.t==="ORN"?38:q.t==="NAND"||/^AND/.test(q.t)?46:q.t==="NOR"?42:44;
 
 /* ===== Ações ===== */
-function vai(j){abre=null;at=(j+C.length)%C.length;try{history.replaceState(null,"","#"+C[at].id)}catch(_){}desenha()}
+function vai(j,g){abre=null;at=j;grupo=g||C[j].aula;try{history.replaceState(null,"","#"+C[at].id)}catch(_){}desenha()}
+function anda(d){const S=SEQ(),k=S.findIndex(z=>z[0]===grupo&&z[1]===at),z=S[(k+d+S.length)%S.length];vai(z[1],z[0])}
 function alterna(id){const e=est[at].ent;if(id in e){if(C[at].umaPor&&!est[at].multi&&!e[id])for(const k in e)e[k]=0;e[id]=1-e[id];desenha()}}
 function linha(k){const c=C[at];if(c.serie){est[at].p=0;est[at].tudo=false}if(c.bits){c.ent.forEach((x,j)=>est[at].ent[x[0]]=k>>(c.ent.length-1-j)&1);return desenha()}est[at].ent=linhas(c)[k];desenha()}
 /* muda o número de bits; os que saem são apagados */
@@ -1505,7 +1638,7 @@ function acao(k){const e=est[at],c=C[at],al=m=>1+Math.floor(Math.random()*m);
 document.addEventListener("click",ev=>{const t=ev.target,pv=t.closest("[data-v]"),s=t.closest("[data-e]"),l=t.closest("[data-l]"),nb=t.closest("[data-n]"),n=t.closest("[data-c]"),b=t.closest("#acoes button");
   const a=t.closest("[data-a]"),ex=t.closest("[data-x]");
   if(ex){valor(ex.dataset.x,!!ex.dataset.m);if(C[at].guia&&MQ.matches)$("tab").scrollIntoView({block:"nearest",behavior:"smooth"});return}if(/^num/.test(t.id))return t.select();
-  if(a){abre=a.dataset.a;desenha()}else if(pv)vai(at+ +pv.dataset.v);else if(s)alterna(s.dataset.e);else if(l)linha(+l.dataset.l);else if(nb)bits(+nb.dataset.n);else if(n)vai(+n.dataset.c);else if(b)acao(b.dataset.k);
+  if(a){abre=a.dataset.a;desenha()}else if(pv)anda(+pv.dataset.v);else if(s)alterna(s.dataset.e);else if(l)linha(+l.dataset.l);else if(nb)bits(+nb.dataset.n);else if(n)vai(+n.dataset.c,n.dataset.g);else if(b)acao(b.dataset.k);
   else if(t.id==="resp"){est[at].resp=!est[at].resp;desenha()}});
 document.addEventListener("keydown",ev=>{if(ev.ctrlKey||ev.altKey||ev.metaKey)return;if(/^num/.test(ev.target.id)){if(ev.key==="Enter")ev.target.blur();return}const k=ev.key,s=ev.target.closest?.("[data-e]");
   const gx=ev.target.closest?.("g[data-x]");if(/^(tempo|regua)$/.test(ev.target.id)&&!/^[nf]$/i.test(k))return;
@@ -1515,12 +1648,12 @@ document.addEventListener("keydown",ev=>{if(ev.ctrlKey||ev.altKey||ev.metaKey)re
   else if(C[at].ascii&&k.length===1&&k>=" "&&k<="~"&&!(k===" "&&ev.target.closest?.("button"))){ev.preventDefault();linha(k.charCodeAt(0))}
   else if(C[at].toque&&/^[-+=]$/.test(k))valor(C[at].toque(est[at].x,k==="-"),1);
   else if(C[at].nb&&/^[-+=]$/.test(k))acao(k==="-"?"menos":"mais")
-  else if(k==="ArrowRight"||k==="PageDown"){ev.preventDefault();vai(at+1)}else if(k==="ArrowLeft"||k==="PageUp"){ev.preventDefault();vai(at-1)}
+  else if(k==="ArrowRight"||k==="PageDown"){ev.preventDefault();anda(1)}else if(k==="ArrowLeft"||k==="PageUp"){ev.preventDefault();anda(-1)}
   else if(/^[0-9]$/.test(k)&&C[at].num){const x=C[at].ent[C[at].teclado?+k:k-1];if(x)alterna(x[0])}
   else if(/^[a-f]$/i.test(k)&&k.toUpperCase() in est[at].ent)alterna(k.toUpperCase());
   else if(/^n$/i.test(k)&&C[at].id!=="portas")acao("prox");else if(/^f$/i.test(k))acao("cheia")});
-$("sel").innerHTML=Object.keys(AULA).map(a=>`<optgroup label="${AULA[a]}">`+C.map((c,j)=>c.aula===a?`<option value="${j}">${c.nome}</option>`:"").join("")+"</optgroup>").join("");
-$("sel").addEventListener("change",ev=>vai(+ev.target.value));
+$("sel").innerHTML=Object.keys(AULA).map(a=>`<optgroup label="${AULA[a]}">`+lista(a).map(([c,j])=>`<option value="${a+j}">${c.nome}</option>`).join("")+"</optgroup>").join("");
+$("sel").addEventListener("change",ev=>vai(+ev.target.value.slice(1),ev.target.value[0]));
 document.addEventListener("input",ev=>{const t=ev.target;if(t.id==="regua")return passaRegua(+t.value);if(t.id==="tempo"){if(est[at].play){est[at].play=false;document.querySelector("#acoes [data-k=prox]").textContent=C[at].prox(est[at])}return passaTempo(+t.value)}
   if(!/^num/.test(t.id))return;const c=C[at];
   if(c.cx){t.value=t.value.replace(/\./g,",").replace(/[^\d,]/g,"");const V={};let bom=true;for(const [n,atual,u,mi,ma,k,int] of c.cx(est[at].x)){const z=$("num"+k),x=/^\d+(,\d+)?$/.test(z.value)?+z.value.replace(",","."):NaN,ok=x>=mi&&x<=ma&&(!int||x%1===0);V[k]=z===t?x:z.value===nf(atual)?atual:x;z.classList.toggle("err",!ok);z.title=ok?"":`De ${nf(mi)} a ${ma} ${u}`;bom=bom&&ok}
@@ -1536,6 +1669,7 @@ for(const t of ["pointerup","pointercancel"])document.addEventListener(t,()=>{ap
 MQ.addEventListener("change",desenha);matchMedia("(orientation:portrait)").addEventListener("change",desenha);
 $("aviso").remove();
 /* link direto: #atividade ou #atividade-exemplo, com o rótulo do botão sem acentos (#variaveis-estouro) */
+addEventListener("touchstart",()=>{},{passive:true}); // liga o :active no iPhone
 const semAc=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function abreLink(){const [,id,ex]=location.hash.match(/^#([^-]*)-?(.*)$/)||[],k=C.findIndex(c=>c.id===id);vai(Math.max(0,k));const m=k>=0&&ex&&C[k].ex?.find(z=>semAc(z[0])===ex.toLowerCase());if(m)valor(m[1])}
 abreLink();addEventListener("hashchange",abreLink);
